@@ -1,14 +1,54 @@
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useState, useRef, useEffect } from "react";
+
+// MUI imports
+import Avatar from "@mui/material/Avatar";
+import IconButton from "@mui/material/IconButton";
+import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import EditIcon from "@mui/icons-material/Edit";
+import CheckIcon from "@mui/icons-material/Check";
 
 const Profile = () => {
   const navigate = useNavigate();
-  const { user, logout, isAuthenticated } = useAuth();
+  const { user, logout, isAuthenticated, updateUser } = useAuth();
 
-  // Redirect to login if not authenticated
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
+
+  // Load saved profile image from localStorage
+  const savedImage = localStorage.getItem("profileImage");
+
+  // Profile picture state
+  const [profileImage, setProfileImage] = useState(savedImage || null);
+  const fileInputRef = useRef(null);
+
+  // Editing username
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [tempName, setTempName] = useState(user.name);
+
+  // Save updated name to AuthContext (updates Navbar, Profile, and localStorage)
+  const handleSaveName = () => {
+    if (tempName.trim() !== "") {
+      updateUser({ name: tempName }); // ✅ updates global state and localStorage
+    }
+    setIsEditingName(false);
+  };
+
+  // Convert uploaded image to Base64 and save
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64Image = reader.result;
+      setProfileImage(base64Image);
+      localStorage.setItem("profileImage", base64Image); // persist profile image
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleLogout = () => {
     if (window.confirm('Are you sure you want to logout?')) {
@@ -34,32 +74,62 @@ const Profile = () => {
             borderRadius: '12px', 
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)' 
           }}>
+
+            {/* Profile Picture Section */}
             <div style={{ 
               textAlign: 'center', 
               marginBottom: '2rem',
               paddingBottom: '2rem',
               borderBottom: '1px solid var(--gray-200)'
             }}>
-              <div style={{ 
-                width: '100px', 
-                height: '100px', 
-                borderRadius: '50%', 
-                background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '3rem',
-                margin: '0 auto 1rem'
-              }}>
-                {user.name.charAt(0).toUpperCase()}
+              
+              <div style={{ position: "relative", width: 110, height: 110, margin: "0 auto" }}>
+                <Avatar
+                  src={profileImage}
+                  sx={{ 
+                    width: 110, 
+                    height: 110, 
+                    fontSize: 40, 
+                    background: "linear-gradient(135deg, var(--primary), var(--secondary))" 
+                  }}
+                >
+                  {!profileImage && tempName.charAt(0).toUpperCase()}
+                </Avatar>
+
+                <IconButton
+                  onClick={() => fileInputRef.current.click()}
+                  sx={{
+                    position: "absolute",
+                    bottom: 0,
+                    right: 0,
+                    background: "white",
+                    boxShadow: 2,
+                    padding: "4px",
+                  }}
+                >
+                  <CameraAltIcon sx={{ fontSize: 20 }} />
+                </IconButton>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  onChange={handleImageChange}
+                  style={{ display: "none" }}
+                />
               </div>
+
               <h2 style={{ marginBottom: '0.5rem' }}>{user.name}</h2>
-              <p style={{ color: 'var(--gray-600)' }}>Member since {new Date(user.createdAt).toLocaleDateString()}</p>
+              <p style={{ color: 'var(--gray-600)' }}>
+                Member since {new Date(user.createdAt).toLocaleDateString()}
+              </p>
             </div>
 
+            {/* Account Info */}
             <div style={{ marginBottom: '2rem' }}>
               <h3 style={{ marginBottom: '1.5rem', color: 'var(--gray-900)' }}>Account Information</h3>
               
+              {/* Full Name with Pencil */}
               <div style={{ marginBottom: '1.5rem' }}>
                 <label style={{ 
                   display: 'block', 
@@ -69,16 +139,54 @@ const Profile = () => {
                 }}>
                   Full Name
                 </label>
+
                 <div style={{ 
-                  padding: '0.75rem', 
+                  position: "relative",
                   background: 'var(--gray-50)', 
                   borderRadius: '6px',
-                  color: 'var(--gray-900)'
+                  padding: '0.75rem',
+                  color: 'var(--gray-900)',
+                  display: "flex",
+                  alignItems: "center"
                 }}>
-                  {user.name}
+                  
+                  {isEditingName ? (
+                    <input
+                      value={tempName}
+                      onChange={(e) => setTempName(e.target.value)}
+                      style={{
+                        width: "100%",
+                        border: "none",
+                        outline: "none",
+                        background: "transparent",
+                        fontSize: "16px"
+                      }}
+                    />
+                  ) : (
+                    <span style={{ flex: 1 }}>{user.name}</span>
+                  )}
+
+                  <IconButton
+                    onClick={() => {
+                      if (isEditingName) {
+                        handleSaveName();
+                      } else {
+                        setIsEditingName(true);
+                      }
+                    }}
+                    size="small"
+                    sx={{ marginLeft: "8px" }}
+                  >
+                    {isEditingName ? (
+                      <CheckIcon sx={{ fontSize: 20 }} />
+                    ) : (
+                      <EditIcon sx={{ fontSize: 20 }} />
+                    )}
+                  </IconButton>
                 </div>
               </div>
 
+              {/* Email */}
               <div style={{ marginBottom: '1.5rem' }}>
                 <label style={{ 
                   display: 'block', 
@@ -98,6 +206,7 @@ const Profile = () => {
                 </div>
               </div>
 
+              {/* Courses */}
               <div>
                 <label style={{ 
                   display: 'block', 
@@ -118,6 +227,7 @@ const Profile = () => {
               </div>
             </div>
 
+            {/* Buttons */}
             <div style={{ display: 'flex', gap: '1rem', flexDirection: 'column' }}>
               <button 
                 className="btn btn-outline"
@@ -138,7 +248,7 @@ const Profile = () => {
           </div>
 
           <div className="alert alert-info" style={{ marginTop: '2rem' }}>
-            <strong>Note:</strong> This is a demo application. In a production environment, you would be able to edit your profile information, change your password, and manage additional settings.
+            <strong>Note:</strong> This is a demo application. In a real app you would also save profile edits to the backend.
           </div>
         </div>
       </div>

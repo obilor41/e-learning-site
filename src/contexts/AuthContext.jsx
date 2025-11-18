@@ -30,7 +30,6 @@ export const AuthProvider = ({ children }) => {
   }, [user]);
 
   const login = (email, password) => {
-    // Simulate authentication - in production, validate against backend
     const users = JSON.parse(localStorage.getItem('users') || '[]');
     const foundUser = users.find(u => u.email === email && u.password === password);
     
@@ -44,7 +43,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signup = (name, email, password) => {
-    // Check if user already exists
     const users = JSON.parse(localStorage.getItem('users') || '[]');
     const existingUser = users.find(u => u.email === email);
     
@@ -52,7 +50,6 @@ export const AuthProvider = ({ children }) => {
       return { success: false, error: 'Email already registered' };
     }
 
-    // Create new user
     const newUser = {
       id: Date.now(),
       name,
@@ -65,7 +62,6 @@ export const AuthProvider = ({ children }) => {
     users.push(newUser);
     localStorage.setItem('users', JSON.stringify(users));
 
-    // Auto-login after signup
     const { password: _, ...userWithoutPassword } = newUser;
     setUser(userWithoutPassword);
     
@@ -80,12 +76,10 @@ export const AuthProvider = ({ children }) => {
   const enrollInCourse = (courseId) => {
     if (!user) return { success: false, error: 'Must be logged in' };
 
-    // Check if already enrolled
     if (user.enrolledCourses.includes(courseId)) {
       return { success: false, error: 'Already enrolled in this course' };
     }
 
-    // Update user's enrolled courses
     const updatedUser = {
       ...user,
       enrolledCourses: [...user.enrolledCourses, courseId]
@@ -93,7 +87,6 @@ export const AuthProvider = ({ children }) => {
     
     setUser(updatedUser);
 
-    // Update in users list
     const users = JSON.parse(localStorage.getItem('users') || '[]');
     const userIndex = users.findIndex(u => u.id === user.id);
     if (userIndex !== -1) {
@@ -108,6 +101,22 @@ export const AuthProvider = ({ children }) => {
     return user?.enrolledCourses?.includes(courseId) || false;
   };
 
+  // ⭐ NEW — Update user fields everywhere
+  const updateUser = (updatedFields) => {
+    const updatedUser = { ...user, ...updatedFields };
+
+    setUser(updatedUser); // update React state
+    localStorage.setItem('user', JSON.stringify(updatedUser)); // update localStorage
+
+    // update "users" array in storage
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const index = users.findIndex(u => u.id === updatedUser.id);
+    if (index !== -1) {
+      users[index] = { ...users[index], ...updatedFields };
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+  };
+
   const value = {
     user,
     login,
@@ -115,6 +124,7 @@ export const AuthProvider = ({ children }) => {
     logout,
     enrollInCourse,
     isEnrolled,
+    updateUser,       // ⭐ expose new function
     loading,
     isAuthenticated: !!user
   };

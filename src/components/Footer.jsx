@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom';
+import FacebookIcon from "@mui/icons-material/Facebook";
+import TwitterIcon from "@mui/icons-material/Twitter";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import InstagramIcon from "@mui/icons-material/Instagram";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -7,6 +11,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-content">
+
           <div className="footer-section">
             <h3>About EduLearn</h3>
             <p>
@@ -35,23 +40,28 @@ const Footer = () => {
             </ul>
           </div>
 
+          {/* === FOLLOW US SECTION WITH REAL ICONS === */}
           <div className="footer-section">
             <h3>Follow Us</h3>
             <div className="social-links">
               <a href="https://facebook.com" className="social-link" aria-label="Facebook">
-                📘
+                <FacebookIcon fontSize="large" />
               </a>
+
               <a href="https://twitter.com" className="social-link" aria-label="Twitter">
-                🐦
+                <TwitterIcon fontSize="large" />
               </a>
+
               <a href="https://linkedin.com" className="social-link" aria-label="LinkedIn">
-                💼
+                <LinkedInIcon fontSize="large" />
               </a>
+
               <a href="https://instagram.com" className="social-link" aria-label="Instagram">
-                📷
+                <InstagramIcon fontSize="large" />
               </a>
             </div>
           </div>
+
         </div>
 
         <div className="footer-bottom">

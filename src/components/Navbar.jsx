@@ -8,7 +8,7 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
-          EduLearn
+          ALPHA Tech Site
         </Link>
         
         <ul className="navbar-nav">
