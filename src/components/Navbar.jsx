@@ -1,19 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { useState } from 'react';
 
 const Navbar = () => {
   const { user, isAuthenticated } = useAuth();
-  const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim() !== "") {
-      navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
-      setSearchQuery(""); // Optional: clear the box
-    }
-  };
 
   return (
     <nav className="navbar">
@@ -22,18 +11,6 @@ const Navbar = () => {
         <Link to="/" className="navbar-brand">
           ALPHA Tech Site
         </Link>
-
-        {/* Search Bar */}
-        <form className="navbar-search" onSubmit={handleSearch}>
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          <button type="submit" className="search-btn">Search</button>
-        </form>
 
         {/* Navigation Links */}
         <ul className="navbar-nav">
