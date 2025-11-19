@@ -34,9 +34,9 @@ const Footer = () => {
           <div className="footer-section">
             <h3>Contact Us</h3>
             <ul className="footer-links">
-              <li>Email: support@edulearn.com</li>
-              <li>Phone: +1 (555) 123-4567</li>
-              <li>Address: 123 Learning St, Education City</li>
+              <li>Email: greatnessrks@gmail.com</li>
+              <li>Phone: +234 905 996 3351</li>
+              <li>Address: L'Arcade Plaza</li>
             </ul>
           </div>
 
@@ -44,19 +44,43 @@ const Footer = () => {
           <div className="footer-section">
             <h3>Follow Us</h3>
             <div className="social-links">
-              <a href="https://facebook.com" className="social-link" aria-label="Facebook">
+              <a 
+                href="https://facebook.com/Grace Blessed" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="social-link" 
+                aria-label="Facebook"
+              >
                 <FacebookIcon fontSize="large" />
               </a>
 
-              <a href="https://twitter.com" className="social-link" aria-label="Twitter">
+              <a 
+                href="https://twitter.com/YourUsername" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="social-link" 
+                aria-label="Twitter"
+              >
                 <TwitterIcon fontSize="large" />
               </a>
 
-              <a href="https://linkedin.com" className="social-link" aria-label="LinkedIn">
+              <a 
+                href="https://linkedin.com/in/YourProfileName" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="social-link" 
+                aria-label="LinkedIn"
+              >
                 <LinkedInIcon fontSize="large" />
               </a>
 
-              <a href="https://instagram.com" className="social-link" aria-label="Instagram">
+              <a 
+                href="https://instagram.com/great_nez08" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="social-link" 
+                aria-label="Instagram"
+              >
                 <InstagramIcon fontSize="large" />
               </a>
             </div>
