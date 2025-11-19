@@ -124,7 +124,7 @@ export const AuthProvider = ({ children }) => {
     logout,
     enrollInCourse,
     isEnrolled,
-    updateUser,       // ⭐ expose new function
+    updateUser,       // expose new function
     loading,
     isAuthenticated: !!user
   };
